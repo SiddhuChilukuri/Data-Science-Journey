@@ -1,0 +1,12 @@
+[
+  {
+    "name": "linear_regressor",
+    "version": "linear_regressor_v1",
+    "timestamp": "2026-09-09T08:57:46.067530",
+    "artifact_path": "models/linear_regressor_v1.pkl",
+    "metrics": {
+      "mse": 0.01
+    },
+    "stage": "production"
+  }
+]
