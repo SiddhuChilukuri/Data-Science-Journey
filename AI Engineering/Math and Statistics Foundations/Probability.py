@@ -2,75 +2,65 @@
 PROBABILITY
 ===========
 
-1. WHAT IS PROBABILITY?
------------------------
-Probability is the branch of mathematics that measures how likely an event is
-to occur. It quantifies uncertainty on a scale from 0 (impossible) to 1 (certain).
+-- How likely is it for event to occur
+-- 0 (impossible) - 1 (certain)
 
-In AI Engineering, probability is foundational because:
-- Machine learning models output probabilities (e.g., class confidence scores).
-- Bayes' theorem powers Bayesian models, spam filters, and recommendation systems.
-- Random variables and distributions model data-generating processes.
-- Reinforcement learning and generative models rely heavily on probabilistic reasoning.
+-- Probability in AI
+    1. ML Models always output probability
+    2. Models Update probabilities based on new data
+    3. Data patterns instead of simply memorizing each data points
+    4. ChatGPT - predicts what is the probable next word
 
-2. CORE CONCEPTS
-----------------
-A. Experiment & Sample Space
-   - Experiment: A procedure that produces a random outcome (e.g., rolling a die).
-   - Sample Space (S or Ω): The set of all possible outcomes.
-     Example: Rolling a 6-sided die → S = {1, 2, 3, 4, 5, 6}
+-- Experiment : procedure that produces a random outcome (rolling a dice)
 
-B. Event
-   - An event is a subset of the sample space.
-     Example: Event A = "roll an even number" → A = {2, 4, 6}
+-- Sample Space : set of all possible outcomes S = {1,2,3,4,5,6}
 
-C. Probability of an Event
-   - For equally likely outcomes:
-         P(A) = Number of favourable outcomes / Total number of outcomes
-   - Axioms of Probability:
-     1. 0 ≤ P(A) ≤ 1
+-- Event : Subset of a Sample Space E = {2,4,6}
+
+-- Probability of an Event : For equally likely outcomes P(A) = Number of favourable outcomes / Total number of outcomes
+
+-- Axioms of Probability:
+     1. 0 <= P(A) <= 1
      2. P(S) = 1
-     3. For mutually exclusive events, P(A ∪ B) = P(A) + P(B)
+     3. For mutually exclusive events, P(A U B) = P(A) + P(B)
 
-D. Types of Probability
-   - Theoretical: Derived from reasoning (fair coin P(Heads) = 0.5).
-   - Empirical: Estimated from observed data (1000 flips → 512 heads → ~0.512).
-   - Subjective: Personal belief or expert judgment.
+-- Types of Probability:
+     1. Theoretical: Derived from reasoning (fair coin P(Heads) = 0.5).
+     2. Empirical: Estimated from observed data (1000 flips -> 512 heads -> ~0.512).
+     3. Subjective: Personal belief or expert judgment.
 
-E. Conditional Probability
-   - The probability of A given that B has occurred:
-         P(A | B) = P(A ∩ B) / P(B), where P(B) > 0
+-- Conditional Probability : The probability of A given that B has occurred: P(A | B) = P(A ∩ B) / P(B), where P(B) > 0
+     1. If 2 are independent events then P(A | B) = P(A) hence P(A ∩ B) = P(A) * P(B)
 
-F. Independence
-   - Two events are independent if the occurrence of one does not affect the other:
-         P(A | B) = P(A)
-   - Equivalently: P(A ∩ B) = P(A) * P(B)
+-- Bayes' Theorem (Spam Filter Example):
+     1. Describes how to update beliefs given new evidence:
+         P(Spam | "WINNER") = P("WINNER" | Spam) * P(Spam) / P("WINNER")
 
-G. Bayes' Theorem
-   - Describes how to update beliefs given new evidence:
-         P(A | B) = P(B | A) * P(A) / P(B)
-   - Terms:
-     P(A)      = Prior (initial belief)
-     P(B | A)  = Likelihood (evidence given hypothesis)
-     P(A | B)  = Posterior (updated belief)
-     P(B)      = Marginal likelihood (total probability of evidence)
+     2. Terms:
+         P(Spam)              = Prior = Your belief before seeing evidence.
+                              = Historically, 20% of your emails are spam. Before looking at the words in a new email, the probability it is spam is 20%.
 
-H. Random Variables
-   - A variable whose value depends on the outcome of a random phenomenon.
-   - Discrete: Countable values (e.g., number of heads in 10 flips).
-   - Continuous: Any value in a range (e.g., height, temperature).
+         P("WINNER" | Spam)   = Likelihood = If your hypothesis is true, how likely is this evidence?
+                              = If the email actually IS spam, what is the probability it contains the word "WINNER"? (e.g., 50% of spam bots use this word).
 
-I. Probability Mass Function (PMF) vs Probability Density Function (PDF)
-   - PMF: P(X = x) for discrete variables.
-   - PDF: f(x) for continuous variables; probability is area under the curve.
+         P("WINNER")          = Marginal likelihood = How common is this evidence overall?
+                              = What is the total probability of ANY email containing the word "WINNER"? (This includes true spam plus normal emails that happen to use the word, e.g., 14% of all emails).
 
-J. Law of Large Numbers
-   - As the number of trials increases, the empirical average converges to the
+         P(Spam | "WINNER")   = Posterior = Your updated belief after seeing the evidence.
+                              = Given that the email contains the word "WINNER", what is the actual probability that it is spam? (Because normal people sometimes say WINNER, it's 71.4%, not 100%).
+
+-- Random Variables : A random variable is a bridge between the physical world and math. Math needs numbers to calculate things,
+                     but the real world has concepts like "Heads or Tails" or "Raining or Sunny". A random variable X assigns a number to a random outcome.
+                     1. Discrete: You can count the possible values - The number of spam emails you get today. It can be 0, 1, 2, or 50. It cannot be 2.73 spam emails.
+                     2. Continuous: The values are measured, not counted. They can take any value within a range - The exact time it takes to run a mile. It could be 8.5 minutes, 8.51 minutes, or 8.51342 minutes.
+
+-- Probability Mass Function (PMF) vs Probability Density Function (PDF):
+     PMF: P(X = x) for discrete variables. - Each Value has a probability
+     PDF: f(x) for continuous variables. - Probability is area under the curve.
+
+-- Law of Large Numbers:
+     As the number of trials increases, the empirical average converges to the
      expected value. This is why more data usually gives better estimates.
-
-3. CODE IMPLEMENTATIONS
------------------------
-Below are practical implementations of the concepts above.
 """
 
 import random
@@ -106,14 +96,14 @@ def estimate_event_probability(n: int = 10_000) -> Dict[str, float]:
     outcomes = run_trials(roll_die, n)
 
     count_a = sum(1 for x in outcomes if x in {2, 4, 6})       # even
-    count_b = sum(1 for x in outcomes if x >= 5)              # >= 5
+    count_b = sum(1 for x in outcomes if x >= 5)               # >= 5
     count_a_and_b = sum(1 for x in outcomes if x in {6})       # even and >= 5
 
     return {
         "P(A) even": count_a / n,
         "P(B) >= 5": count_b / n,
         "P(A ∩ B)": count_a_and_b / n,
-        "P(A ∪ B)": (count_a + count_b - count_a_and_b) / n,
+        "P(A U B)": (count_a + count_b - count_a_and_b) / n,
     }
 
 
@@ -161,40 +151,40 @@ def estimate_independence(n: int = 10_000) -> Dict[str, float]:
 
 
 # ---------------------------------------------------------------------------
-# D. Bayes' Theorem: Medical Test Example
+# D. Bayes' Theorem: Spam Filter Example
 # ---------------------------------------------------------------------------
-def bayes_medical_test():
+def bayes_spam_filter():
     """
-    Classic Bayes example:
-      - Disease prevalence P(Disease) = 1%
-      - Test sensitivity P(Test+ | Disease) = 95%
-      - False positive rate P(Test+ | No Disease) = 5%
+    Classic Bayes example (Spam Filter):
+      - P(Spam) = 20%
+      - P("WINNER" | Spam) = 50%
+      - P("WINNER" | Normal) = 5%
 
-    Question: What is P(Disease | Test+)?
+    Question: What is P(Spam | "WINNER")?
     """
-    p_disease = 0.01
-    p_no_disease = 1 - p_disease
-    p_test_pos_given_disease = 0.95
-    p_test_pos_given_no_disease = 0.05
+    p_spam = 0.20
+    p_normal = 1 - p_spam
+    p_winner_given_spam = 0.50
+    p_winner_given_normal = 0.05
 
-    # Total probability of testing positive
-    p_test_pos = (
-        p_test_pos_given_disease * p_disease
-        + p_test_pos_given_no_disease * p_no_disease
+    # Total probability of seeing the word "WINNER" (Marginal)
+    p_winner = (
+        p_winner_given_spam * p_spam
+        + p_winner_given_normal * p_normal
     )
 
-    # Bayes' theorem
-    p_disease_given_test_pos = (
-        p_test_pos_given_disease * p_disease / p_test_pos
+    # Bayes' theorem (Posterior)
+    p_spam_given_winner = (
+        p_winner_given_spam * p_spam / p_winner
     )
 
-    print(f"P(Disease)                 = {p_disease:.4f}")
-    print(f"P(Test+ | Disease)         = {p_test_pos_given_disease:.4f}")
-    print(f"P(Test+ | No Disease)      = {p_test_pos_given_no_disease:.4f}")
-    print(f"P(Test+)                   = {p_test_pos:.4f}")
-    print(f"P(Disease | Test+)         = {p_disease_given_test_pos:.4f}")
+    print(f"P(Spam)                = {p_spam:.4f}")
+    print(f"P('WINNER' | Spam)     = {p_winner_given_spam:.4f}")
+    print(f"P('WINNER' | Normal)   = {p_winner_given_normal:.4f}")
+    print(f"P('WINNER')            = {p_winner:.4f}")
+    print(f"P(Spam | 'WINNER')     = {p_spam_given_winner:.4f}")
 
-    return p_disease_given_test_pos
+    return p_spam_given_winner
 
 
 # ---------------------------------------------------------------------------
@@ -258,7 +248,7 @@ def combinations(n: int, r: int) -> int:
 # ---------------------------------------------------------------------------
 # Main: Run all demonstrations
 # ---------------------------------------------------------------------------
-if __name__ == "__main__":
+if _name_ == "_main_":
     random.seed(42)  # Reproducible results
 
     print("=" * 60)
@@ -280,9 +270,9 @@ if __name__ == "__main__":
         print(f"  {label}: {prob:.4f}")
 
     print("\n" + "=" * 60)
-    print("D. Bayes' Theorem (Medical Test)")
+    print("D. Bayes' Theorem (Spam Filter)")
     print("=" * 60)
-    bayes_medical_test()
+    bayes_spam_filter()
 
     print("\n" + "=" * 60)
     print("E. Distribution of Sum of Two Dice")
